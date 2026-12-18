@@ -3,13 +3,14 @@
   "$id": "urn:hydra:risk-event:hre-2026-09-maintenance-transport-disarm",
   "schema_version": "1.0.0",
   "event_id": "HRE-2026-09-MAINTENANCE-TRANSPORT-DISARM",
+  "title": "Planned pause triggered a safety stop",
   "occurred_at": "2026-09-21T23:23:25Z",
   "recorded_at": "2026-09-22T08:02:19Z",
   "scope": "PRIVATE_NATIVE_CONTINUITY",
   "event_type": "DISARM",
   "reason_code": "AUTHORIZED_LISTENER_PAUSE_INTERRUPTED_TRANSPORT",
   "action_code": "READINESS_DISARMED",
-  "public_summary": "An authorized listener pause caused a transport timeout and correctly forced evidence-bound recovery.",
+  "public_summary": "Pausing a component for maintenance caused a timeout, and the system correctly stopped and required a full recovery check, as designed.",
   "historical_context": "This was classified as a maintenance transport interruption rather than a broker disconnect. The UTC incident date precedes its local operational date.",
   "evidence": {
     "tier": "NOT_APPLICABLE",
@@ -21,10 +22,8 @@
     ]
   },
   "public_evidence_refs": [
-    "../../governance/risk-event-ledger-policy.md",
-    "../../governance/failure-modes.md",
-    "../../operations/operator-runbook.md",
-    "../../architecture/control-boundaries.md"
+    "../../docs/how-risk-is-controlled.md",
+    "../../docs/risk-log.md"
   ],
   "current_authorization_disclaimer": "Historical event only; not current authorization.",
   "before_state": {

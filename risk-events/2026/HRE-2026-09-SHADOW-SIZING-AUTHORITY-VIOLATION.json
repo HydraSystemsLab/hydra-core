@@ -3,13 +3,14 @@
   "$id": "urn:hydra:risk-event:hre-2026-09-shadow-sizing-authority-violation",
   "schema_version": "1.0.0",
   "event_id": "HRE-2026-09-SHADOW-SIZING-AUTHORITY-VIOLATION",
+  "title": "Test sizing value reached a live check",
   "occurred_at": "2026-09-21T16:00:00Z",
   "recorded_at": "2026-09-22T08:02:19Z",
   "scope": "PRIVATE_METALS_ADMISSION",
   "event_type": "CONSTRAINT_VIOLATION",
   "reason_code": "SHADOW_VALUE_REPLACED_LIVE_CANDIDATE",
   "action_code": "AFFECTED_REQUESTS_TERMINALLY_REJECTED",
-  "public_summary": "A shadow sizing suggestion incorrectly replaced the native candidate presented to an enforced admission identity check.",
+  "public_summary": "A trade size from a test-only calculator wrongly replaced the engine's real size in a safety check. The check rejected the requests, so seven proposed trades were refused and none were placed.",
   "historical_context": "Seven historical requests in the episode were preserved as terminal rejections. They were proposals from distinct strategy states rather than outstanding work.",
   "evidence": {
     "tier": "REPLAY",
@@ -21,10 +22,8 @@
     ]
   },
   "public_evidence_refs": [
-    "../../governance/risk-event-ledger-policy.md",
-    "../../governance/failure-modes.md",
-    "../../operations/operator-runbook.md",
-    "../../architecture/control-boundaries.md"
+    "../../docs/how-risk-is-controlled.md",
+    "../../docs/risk-log.md"
   ],
   "current_authorization_disclaimer": "Historical event only; not current authorization.",
   "after_state": {

@@ -1,22 +1,34 @@
-# Published Risk Events
+# Risk Event Records
 
-This directory contains owner-approved structured risk-event records. Records
-are selected public governance history, not a complete incident register,
-trade journal, performance record, or current authorization.
+Each file here is the full record behind one entry in the
+[risk log](../docs/risk-log.md). Files are grouped by the year the event
+happened and must match the [risk event schema](../schemas/risk-event.schema.json).
 
-Each event is stored under its occurrence year and validates against the
-[risk-event schema](../schemas/risk-event.schema.json). Synthetic examples
-remain separate under [`examples/risk-events`](../examples/risk-events/README.md).
+## What a record contains
 
-## Date Semantics
+| Field | Meaning |
+| --- | --- |
+| `title` | A short plain-English headline. |
+| `occurred_at` | When the event happened, in UTC. |
+| `recorded_at` | When the public record was written. It can be later. |
+| `event_type` | The kind of event, such as a safety stop or a fix. |
+| `public_summary` | What happened, in plain English. |
+| `historical_context` | Extra detail that helps interpret the event. |
+| `evidence` | What evidence supports the record, and what is withheld. |
+| `after_state` | Whether trading was switched on or off afterwards. |
 
-`occurred_at` records the evidence-supported UTC time of the event, decision,
-or state transition. It is not replaced by the publication date. `recorded_at`
-records when the reviewed public document was prepared and therefore may be
-later. The containing year is always the UTC year from `occurred_at`. A
-public-safe `x-operational-date` may preserve a different local operating date
-when that distinction matters.
+Every record ends with a reminder that it describes a past moment, not what is
+allowed to trade today.
 
-The chronological [ledger index](../governance/risk-event-ledger.md#structured-v1-records)
-shows each occurrence timestamp. Published records are immutable; corrections
-are new linked records.
+## Adding a record
+
+1. Write the JSON file under the year the event happened, named after its
+   `event_id`.
+2. Run `python scripts/render_risk_event_index.py` to update the risk log.
+3. Run `python scripts/validate_public_surface.py --check all` before opening a
+   pull request.
+
+Published records are not edited for facts. Corrections are new records that
+point to the one they correct. Synthetic teaching examples live separately in
+[`examples/risk-events`](../examples/risk-events/README.md) and never count as
+history.

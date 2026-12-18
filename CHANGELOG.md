@@ -1,8 +1,40 @@
 # Changelog
 
-This file records repository-level public contract changes. Version semantics are defined in the [Versioning Policy](governance/versioning-policy.md).
+## 0.2.0 (18 December 2026)
 
-## Unreleased
+A full rewrite of the public repository, from a governance specification into
+a plain-English public record.
+
+### Added
+
+- New README with the research funnel, the test gates, and current status.
+- [How we test](docs/how-we-test.md): the gates and the rules that keep tests honest.
+- [Research log](docs/research-log.md): ideas tested and where they failed, with the ledger fingerprint.
+- [Products](docs/products.md) page for Hydra Guard.
+- Research funnel graphics for light and dark themes.
+- Plain-English `title` field for risk event records.
+- LICENSE: CC BY 4.0 for documentation, MIT for code.
+
+### Changed
+
+- Risk log moved to [docs/risk-log.md](docs/risk-log.md). Titles and summaries
+  of all 23 records were reworded into plain English. No facts, dates, event
+  types or evidence fields changed; the original wording is in the repository
+  history.
+- The February to June 2026 entries moved unchanged to their own
+  [archive page](docs/risk-log-archive-2026-h1.md).
+- Track record, risk controls, FAQ, security and contributing pages rewritten
+  in plain English.
+- Validation checks updated for the new layout.
+
+### Removed
+
+- The architecture, governance, operations, product, status and release-notes
+  folders, the glossary, the documentation map and the dated public posture
+  records. Their useful content was folded into the new pages, and everything
+  removed remains in the repository history.
+
+## 0.1.0 pre-alpha (superseded)
 
 ### Added
 

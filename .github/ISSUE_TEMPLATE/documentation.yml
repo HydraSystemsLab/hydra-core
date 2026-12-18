@@ -11,7 +11,7 @@ body:
     attributes:
       label: Document location
       description: Provide the repository-relative file and heading.
-      placeholder: architecture/state-model.md — Permission Axis
+      placeholder: docs/how-we-test.md — The gates
     validations:
       required: true
   - type: textarea

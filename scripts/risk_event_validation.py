@@ -13,7 +13,7 @@ from jsonschema import Draft202012Validator, FormatChecker
 
 STRUCTURED_INDEX_START = "<!-- BEGIN GENERATED STRUCTURED EVENT INDEX -->"
 STRUCTURED_INDEX_END = "<!-- END GENERATED STRUCTURED EVENT INDEX -->"
-LEDGER_PATH = Path("governance/risk-event-ledger.md")
+LEDGER_PATH = Path("docs/risk-log.md")
 
 
 def iter_published_events(root: Path) -> tuple[Path, ...]:
@@ -93,7 +93,7 @@ def render_structured_event_index(root: Path) -> str:
             "| "
             f"`{_display_utc(event['occurred_at'])}` | "
             f"{_markdown_cell(_event_type_label(event['event_type']))} | "
-            f"{_markdown_cell(_event_display_title(event_id))} | "
+            f"{_markdown_cell(event.get('title') or _event_display_title(event_id))} | "
             f"{_markdown_cell(event['public_summary'])} | "
             f"[JSON](../{relative_json}) |"
         )
@@ -125,9 +125,9 @@ def check_structured_event_index(root: Path) -> list[str]:
         start, end = _structured_index_bounds(text)
         expected = render_structured_event_index(root)
     except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError):
-        return ["governance/risk-event-ledger.md: cannot render structured event index"]
+        return ["docs/risk-log.md: cannot render structured event index"]
     if text[start:end] != expected:
-        return ["governance/risk-event-ledger.md: generated structured event index is stale"]
+        return ["docs/risk-log.md: generated structured event index is stale"]
     return []
 
 

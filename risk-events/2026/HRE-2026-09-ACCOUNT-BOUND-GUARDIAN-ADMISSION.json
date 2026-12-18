@@ -3,13 +3,14 @@
   "$id": "urn:hydra:risk-event:hre-2026-09-account-bound-guardian-admission",
   "schema_version": "1.0.0",
   "event_id": "HRE-2026-09-ACCOUNT-BOUND-GUARDIAN-ADMISSION",
+  "title": "Stricter checks before any trade",
   "occurred_at": "2026-09-12T00:54:11Z",
   "recorded_at": "2026-09-22T08:02:19Z",
   "scope": "PRIVATE_EXECUTION_ADMISSION",
   "event_type": "FIX_COMPLETED",
   "reason_code": "ADMISSION_LACKED_ACCOUNT_BOUND_GUARDIAN_CONTEXT",
   "action_code": "ACCOUNT_BOUND_ADMISSION_REQUIRED",
-  "public_summary": "Admission began requiring account-bound Guardian state, inventory, durable reservations, and explicit operator controls.",
+  "public_summary": "Before any trade could be accepted, the supervisor began requiring a confirmed account state, a current list of open positions, a recorded reservation for the trade, and explicit operator controls.",
   "historical_context": "The record captures the evidenced policy activation and does not disclose account identity, inventory, thresholds, or private permission.",
   "evidence": {
     "tier": "NOT_APPLICABLE",
@@ -21,10 +22,8 @@
     ]
   },
   "public_evidence_refs": [
-    "../../governance/risk-event-ledger-policy.md",
-    "../../governance/failure-modes.md",
-    "../../operations/operator-runbook.md",
-    "../../architecture/control-boundaries.md"
+    "../../docs/how-risk-is-controlled.md",
+    "../../docs/risk-log.md"
   ],
   "current_authorization_disclaimer": "Historical event only; not current authorization."
 }
