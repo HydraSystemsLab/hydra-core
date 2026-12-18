@@ -210,7 +210,7 @@ class PublishedRiskEventTests(unittest.TestCase):
 
     def test_structured_index_freshness_detects_and_repairs_drift(self) -> None:
         self.write_published(valid_event("HRE-2026-07-CONTROL-REPAIR"))
-        ledger = self.root / "governance/risk-event-ledger.md"
+        ledger = self.root / "docs/risk-log.md"
         ledger.parent.mkdir(parents=True)
         ledger.write_text(
             "# Ledger\n\n"

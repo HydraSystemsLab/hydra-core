@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="356" viewBox="0 0 680 356" role="img" aria-labelledby="t d">
+<title id="t">Hydra research funnel</title>
+<desc id="d">135 ideas tested, 19 beat random entries, 12 survived trading costs, 10 survived double costs, 4 were stable across settings, 2 passed unseen data.</desc>
+<rect width="680" height="356" rx="12" fill="#0d1117"/>
+<g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, Helvetica, Arial, sans-serif">
+<text x="28" y="62" font-size="44" font-weight="600" fill="#e6edf3">1.5%</text>
+<text x="148" y="50" font-size="15" fill="#e6edf3">of trading ideas survived every test</text>
+<text x="148" y="70" font-size="13" fill="#9198a1">135 ideas, 3,913 variants counted, since 4 Dec 2026</text>
+<text x="28" y="119" font-size="14" fill="#9198a1">Ideas tested</text>
+<rect x="210" y="104" width="402" height="22" rx="4" fill="#21262d"/>
+<rect x="210" y="104" width="402.0" height="22" rx="4" fill="#338ced"/>
+<text x="652" y="120" font-size="15" font-weight="600" text-anchor="end" fill="#e6edf3">135</text>
+<text x="28" y="155" font-size="14" fill="#9198a1">Beat random entries</text>
+<rect x="210" y="140" width="402" height="22" rx="4" fill="#21262d"/>
+<rect x="210" y="140" width="56.6" height="22" rx="4" fill="#338ced"/>
+<text x="652" y="156" font-size="15" font-weight="600" text-anchor="end" fill="#e6edf3">19</text>
+<text x="28" y="191" font-size="14" fill="#9198a1">Survived trading costs</text>
+<rect x="210" y="176" width="402" height="22" rx="4" fill="#21262d"/>
+<rect x="210" y="176" width="35.7" height="22" rx="4" fill="#338ced"/>
+<text x="652" y="192" font-size="15" font-weight="600" text-anchor="end" fill="#e6edf3">12</text>
+<text x="28" y="227" font-size="14" fill="#9198a1">Survived double costs</text>
+<rect x="210" y="212" width="402" height="22" rx="4" fill="#21262d"/>
+<rect x="210" y="212" width="29.8" height="22" rx="4" fill="#338ced"/>
+<text x="652" y="228" font-size="15" font-weight="600" text-anchor="end" fill="#e6edf3">10</text>
+<text x="28" y="263" font-size="14" fill="#9198a1">Stable across settings</text>
+<rect x="210" y="248" width="402" height="22" rx="4" fill="#21262d"/>
+<rect x="210" y="248" width="11.9" height="22" rx="4" fill="#338ced"/>
+<text x="652" y="264" font-size="15" font-weight="600" text-anchor="end" fill="#e6edf3">4</text>
+<text x="28" y="299" font-size="14" fill="#9198a1">Passed unseen data</text>
+<rect x="210" y="284" width="402" height="22" rx="4" fill="#21262d"/>
+<rect x="210" y="284" width="6.0" height="22" rx="4" fill="#00a888"/>
+<text x="652" y="300" font-size="15" font-weight="600" text-anchor="end" fill="#e6edf3">2</text>
+<text x="28" y="336" font-size="12" fill="#9198a1">Every failure stays logged. Forward test starts January 2027.</text>
+</g></svg>

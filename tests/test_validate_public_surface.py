@@ -3,7 +3,6 @@ from __future__ import annotations
 import json
 import tempfile
 import unittest
-from datetime import datetime
 from pathlib import Path
 
 from scripts import validate_public_surface as validator
@@ -74,13 +73,11 @@ class PublicSurfaceValidatorTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)
             (root / "schemas").mkdir()
-            (root / "status").mkdir()
             (root / "examples/risk-events").mkdir(parents=True)
-            for name in ("public-operating-posture.schema.json", "risk-event.schema.json"):
-                source = ROOT / "schemas" / name
-                (root / "schemas" / name).write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
-            (root / "status/public-operating-posture.json").write_text("{", encoding="utf-8")
+            source = ROOT / "schemas" / "risk-event.schema.json"
+            (root / "schemas" / "risk-event.schema.json").write_text(source.read_text(encoding="utf-8"), encoding="utf-8")
             (root / "examples/risk-events/broken.json").write_text("{", encoding="utf-8")
+            (root / "examples/risk-events/also-broken.json").write_text("[", encoding="utf-8")
             findings = validator.check_json_and_schemas(root)
         self.assertGreaterEqual(len(findings), 2)
         self.assertTrue(all("Traceback" not in finding for finding in findings))
@@ -111,48 +108,8 @@ class PublicSurfaceValidatorTests(unittest.TestCase):
             findings = validator.check_yaml_and_workflow(root)
         self.assertTrue(any("must not override permissions" in finding for finding in findings))
 
-    def test_posture_freshness_fails_after_stale_after(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            (root / "status").mkdir()
-            (root / "status/public-operating-posture.json").write_text(
-                json.dumps({"stale_after": "2026-08-10T00:00:00Z"}),
-                encoding="utf-8",
-            )
-            now = datetime.fromisoformat("2026-08-10T00:00:01+00:00")
-            findings = validator.check_posture_freshness(root, now)
-        self.assertIn("public posture is stale", "\n".join(findings))
-
-    def test_posture_freshness_passes_at_stale_boundary(self) -> None:
-        with tempfile.TemporaryDirectory() as temporary:
-            root = Path(temporary)
-            (root / "status").mkdir()
-            (root / "status/public-operating-posture.json").write_text(
-                json.dumps({"stale_after": "2026-08-10T00:00:00Z"}),
-                encoding="utf-8",
-            )
-            now = datetime.fromisoformat("2026-08-10T00:00:00+00:00")
-            self.assertEqual(validator.check_posture_freshness(root, now), [])
-
-    def test_recovery_contract_names_required_interval_evidence(self) -> None:
-        runbook = (ROOT / "operations/operator-runbook.md").read_text(encoding="utf-8")
-        for phrase in (
-            "outage interval",
-            "positions, pending orders, orders, and deals",
-            "historical terminal records",
-            "fresh source acknowledgment",
-        ):
-            self.assertIn(phrase, runbook)
-
-    def test_shadow_advice_cannot_change_live_candidate(self) -> None:
-        boundaries = (ROOT / "architecture/control-boundaries.md").read_text(encoding="utf-8")
-        self.assertIn(
-            "A shadow advisory value cannot replace or resize an authoritative live candidate",
-            boundaries,
-        )
-
     def test_risk_event_review_assets_are_canonical(self) -> None:
-        self.assertIn("governance/risk-event-review-process.md", validator.CANONICAL_FILES)
+        self.assertIn("docs/risk-log.md", validator.CANONICAL_FILES)
         self.assertIn(".github/ISSUE_TEMPLATE/risk-event-review.yml", validator.CANONICAL_FILES)
 
     def test_risk_event_review_form_requests_sanitized_adjudication(self) -> None:

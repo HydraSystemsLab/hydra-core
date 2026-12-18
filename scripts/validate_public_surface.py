@@ -11,7 +11,7 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime
 from pathlib import Path
 from typing import Iterable
 
@@ -48,40 +48,36 @@ EXCLUDED_DIRS = {
 }
 CANONICAL_FILES = (
     "README.md",
-    "docs-map.md",
+    "LICENSE",
     "SECURITY.md",
     "CONTRIBUTING.md",
     "CHANGELOG.md",
-    "architecture/public-surface-registry.md",
-    "architecture/state-model.md",
-    "governance/public-evidence-policy.md",
-    "governance/risk-event-ledger.md",
-    "governance/risk-event-ledger-policy.md",
-    "governance/risk-event-review-process.md",
-    "governance/risk-event-schema.md",
-    "governance/threat-model.md",
-    "product/hydra-quant-private-alpha.md",
-    "product/control-room-concept.md",
-    "status/public-operating-posture.md",
-    "status/public-operating-posture.json",
-    "schemas/public-operating-posture.schema.json",
+    "assets/research-funnel-light.svg",
+    "assets/research-funnel-dark.svg",
+    "docs/how-we-test.md",
+    "docs/research-log.md",
+    "docs/risk-log.md",
+    "docs/risk-log-archive-2026-h1.md",
+    "docs/how-risk-is-controlled.md",
+    "docs/track-record.md",
+    "docs/products.md",
+    "docs/faq.md",
+    "docs/why-trading-bots-fail.md",
     "schemas/risk-event.schema.json",
     "examples/risk-events/README.md",
     "examples/risk-events/synthetic-duplicate-execution.json",
     "examples/risk-events/synthetic-model-authority-boundary.json",
     "risk-events/README.md",
-    "release-notes/v0.1.0-pre-alpha.1.md",
-    "release-notes/v0.1.0-pre-alpha.2.md",
     ".github/PULL_REQUEST_TEMPLATE.md",
     ".github/ISSUE_TEMPLATE/config.yml",
     ".github/ISSUE_TEMPLATE/documentation.yml",
-    ".github/ISSUE_TEMPLATE/governance-question.yml",
     ".github/ISSUE_TEMPLATE/risk-event-review.yml",
     ".github/workflows/docs-quality.yml",
     "scripts/risk_event_validation.py",
     "scripts/render_risk_event_index.py",
     "scripts/validate_public_surface.py",
     "tests/test_validate_public_surface.py",
+    "tests/test_risk_event_validation.py",
     "requirements-docs.txt",
     "package.json",
     "package-lock.json",
@@ -95,11 +91,6 @@ HTML_IMAGE_RE = re.compile(r"<img\b[^>]*>", flags=re.IGNORECASE)
 CONCEPT_DISCLAIMER = (
     "Conceptual placeholder — this is not a production screenshot and does not "
     "represent live account state or live performance."
-)
-STATE_INVARIANT = (
-    "Execution is eligible only when trust is `SAFE`, permission is `ARMED`, "
-    "lifecycle is `NORMAL`, the configured operating mode permits execution, "
-    "and every required gate passes."
 )
 
 
@@ -316,7 +307,7 @@ def boundary_violations(path: Path, text: str, root: Path = ROOT) -> list[str]:
         if account_pattern.search(line):
             findings.append(f"{display}:{line_number}: likely account identifier (value withheld)")
 
-    historical_ledger = display == "governance/risk-event-ledger.md"
+    historical_ledger = display == "docs/risk-log-archive-2026-h1.md"
     dynamic_tokens = (
         "C" + "15396",
         "B" + "5",
@@ -389,31 +380,16 @@ def check_json_and_schemas(root: Path = ROOT) -> list[str]:
         errors.append("schema validation dependencies are unavailable; install requirements-docs.txt")
         return errors
 
-    posture_schema_path = root / "schemas/public-operating-posture.schema.json"
     risk_schema_path = root / "schemas/risk-event.schema.json"
     try:
-        posture_schema = load_json(posture_schema_path)
         risk_schema = load_json(risk_schema_path)
-        Draft202012Validator.check_schema(posture_schema)
         Draft202012Validator.check_schema(risk_schema)
     except (OSError, json.JSONDecodeError, SchemaError) as exc:
         errors.append(f"schema definition invalid ({exc.__class__.__name__})")
         return errors
 
     formatter = FormatChecker()
-    posture_validator = Draft202012Validator(posture_schema, format_checker=formatter)
     risk_validator = Draft202012Validator(risk_schema, format_checker=formatter)
-
-    posture_path = root / "status/public-operating-posture.json"
-    try:
-        posture = load_json(posture_path)
-    except (OSError, json.JSONDecodeError) as exc:
-        if posture_path.resolve() not in invalid_json:
-            errors.append(f"{relative(posture_path, root)}: invalid JSON ({exc.__class__.__name__})")
-    else:
-        for error in sorted(posture_validator.iter_errors(posture), key=lambda item: list(item.path)):
-            location = ".".join(str(part) for part in error.path) or "root"
-            errors.append(f"{relative(posture_path, root)}:{location}: schema validation failed")
 
     event_ids: set[str] = set()
     for path in sorted((root / "examples/risk-events").glob("*.json")):
@@ -443,83 +419,6 @@ def check_json_and_schemas(root: Path = ROOT) -> list[str]:
                 pass
     errors.extend(validate_published_events(root, risk_schema, formatter))
     return errors
-
-
-def check_posture_contract(root: Path = ROOT) -> list[str]:
-    errors: list[str] = []
-    path = root / "status/public-operating-posture.json"
-    try:
-        posture = load_json(path)
-    except (OSError, json.JSONDecodeError):
-        return ["status/public-operating-posture.json: cannot inspect posture contract"]
-    if not isinstance(posture, dict):
-        return ["status/public-operating-posture.json: posture root must be an object"]
-
-    required_values = {
-        "release_stage": "PRE_V1",
-        "product_stage": "PRIVATE_ALPHA_PREPARATION",
-        "external_access": "CLOSED_INVITE_ONLY_PREPARATION",
-        "public_user_mode": "READ_ONLY_FORWARD_SHADOW",
-        "public_user_broker_connection": "DISABLED",
-        "public_user_order_submission": "DISABLED",
-        "public_user_live_execution": "DISABLED",
-        "control_room_status": "CONCEPTUAL_IN_DEVELOPMENT",
-    }
-    for field, expected in required_values.items():
-        if posture.get(field) != expected:
-            errors.append(f"status/public-operating-posture.json:{field}: required public posture value is absent")
-
-    try:
-        as_of = parse_utc(str(posture["as_of"]))
-        review_due = parse_utc(str(posture["review_due_at"]))
-        stale_after = parse_utc(str(posture["stale_after"]))
-        if not as_of < review_due <= stale_after:
-            errors.append("status/public-operating-posture.json: posture time ordering is invalid")
-    except (KeyError, TypeError, ValueError):
-        errors.append("status/public-operating-posture.json: posture timestamps are invalid")
-
-    source_commit = str(posture.get("source_commit", ""))
-    if not re.fullmatch(r"[0-9a-f]{40}", source_commit):
-        errors.append("status/public-operating-posture.json: source_commit must be a full SHA")
-
-    markdown = read_text(root / "status/public-operating-posture.md")
-    if "UNKNOWN/REVIEW_REQUIRED" not in markdown:
-        errors.append("status/public-operating-posture.md: stale behavior is missing")
-    if "Private engine-level permission is not disclosed" not in markdown:
-        errors.append("status/public-operating-posture.md: private permission separation is missing")
-
-    alpha = read_text(root / "product/hydra-quant-private-alpha.md").lower()
-    for phrase in ("read-only", "forward-shadow", "no public-user live trading", "no public-user order submission"):
-        if phrase not in alpha:
-            errors.append("product/hydra-quant-private-alpha.md: required read-only/shadow or disabled-execution wording is missing")
-
-    state_model = read_text(root / "architecture/state-model.md")
-    if STATE_INVARIANT not in state_model:
-        errors.append("architecture/state-model.md: exact execution invariant is missing")
-    if "`ARMED` in `SHADOW` authorizes shadow processing only" not in state_model:
-        errors.append("architecture/state-model.md: shadow ARMED boundary is missing")
-
-    concept = read_text(root / "product/control-room-concept.md")
-    disclaimer = "Conceptual placeholder — this is not a production screenshot and does not represent live account state or live performance."
-    if disclaimer not in concept:
-        errors.append("product/control-room-concept.md: required conceptual disclaimer is missing")
-    return errors
-
-
-def check_posture_freshness(root: Path = ROOT, now: datetime | None = None) -> list[str]:
-    """Fail after the published posture's inclusive freshness boundary."""
-    path = root / "status/public-operating-posture.json"
-    try:
-        posture = load_json(path)
-        stale_after = parse_utc(str(posture["stale_after"]))
-    except (OSError, json.JSONDecodeError, KeyError, TypeError, ValueError):
-        return ["status/public-operating-posture.json: cannot evaluate posture freshness"]
-    instant = now or datetime.now(timezone.utc)
-    if instant.tzinfo is None:
-        return ["freshness evaluation time must include a timezone"]
-    if instant > stale_after:
-        return ["status/public-operating-posture.json: public posture is stale"]
-    return []
 
 
 def check_yaml_and_workflow(root: Path = ROOT) -> list[str]:
@@ -636,7 +535,6 @@ OFFLINE_CHECKS = {
     "links": check_internal_links,
     "schemas": check_json_and_schemas,
     "boundary": check_public_boundary,
-    "posture": check_posture_contract,
     "workflow": check_yaml_and_workflow,
     "ledger-index": check_structured_event_index,
 }
@@ -653,33 +551,15 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "--check",
-        choices=("all", *OFFLINE_CHECKS.keys(), "freshness", "external"),
+        choices=("all", *OFFLINE_CHECKS.keys(), "external"),
         default="all",
         help="Run all deterministic checks or one check family.",
     )
-    parser.add_argument(
-        "--as-of",
-        help="UTC ISO timestamp for freshness checks, or 'now' for current UTC.",
-    )
     args = parser.parse_args(argv)
-
-    evaluation_time: datetime | None = None
-    if args.as_of:
-        try:
-            evaluation_time = datetime.now(timezone.utc) if args.as_of == "now" else parse_utc(args.as_of)
-        except ValueError:
-            parser.error("--as-of must be 'now' or an ISO date-time with timezone")
-        if evaluation_time.tzinfo is None:
-            parser.error("--as-of must include a timezone")
 
     if args.check == "all":
         errors = run_offline_checks(ROOT)
-        if evaluation_time is not None:
-            errors.extend(check_posture_freshness(ROOT, evaluation_time))
         label = "offline public-surface validation"
-    elif args.check == "freshness":
-        errors = check_posture_freshness(ROOT, evaluation_time)
-        label = "public posture freshness"
     elif args.check == "external":
         errors = check_external_links(ROOT)
         label = f"external links ({len(external_links(ROOT))} checked)"

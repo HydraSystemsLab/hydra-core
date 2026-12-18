@@ -20,10 +20,14 @@
                 "const": "PUBLIC"
               }
             },
-            "required": ["disclosure"]
+            "required": [
+              "disclosure"
+            ]
           }
         },
-        "required": ["evidence"]
+        "required": [
+          "evidence"
+        ]
       },
       "then": {
         "properties": {
@@ -67,6 +71,12 @@
     },
     "event_id": {
       "$ref": "#/$defs/eventId"
+    },
+    "title": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 80,
+      "description": "Short plain-English headline shown in the public risk log."
     },
     "occurred_at": {
       "type": "string",
@@ -154,26 +164,48 @@
       "properties": {
         "trust": {
           "type": "string",
-          "enum": ["SAFE", "DEGRADED", "AMBIGUOUS", "UNSAFE"]
+          "enum": [
+            "SAFE",
+            "DEGRADED",
+            "AMBIGUOUS",
+            "UNSAFE"
+          ]
         },
         "permission": {
           "type": "string",
-          "enum": ["ARMED", "DISARMED"]
+          "enum": [
+            "ARMED",
+            "DISARMED"
+          ]
         },
         "lifecycle": {
           "type": "string",
-          "enum": ["NORMAL", "RECOVERY_REQUIRED"]
+          "enum": [
+            "NORMAL",
+            "RECOVERY_REQUIRED"
+          ]
         },
         "mode": {
           "type": "string",
-          "enum": ["OBSERVE_ONLY", "SHADOW", "DEMO", "LIVE"]
+          "enum": [
+            "OBSERVE_ONLY",
+            "SHADOW",
+            "DEMO",
+            "LIVE"
+          ]
         }
       }
     },
     "evidence": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["tier", "disclosure", "generated_at", "tested_gate", "limitations"],
+      "required": [
+        "tier",
+        "disclosure",
+        "generated_at",
+        "tested_gate",
+        "limitations"
+      ],
       "properties": {
         "tier": {
           "type": "string",
@@ -188,14 +220,22 @@
         },
         "disclosure": {
           "type": "string",
-          "enum": ["PUBLIC", "PARTIAL", "WITHHELD", "NOT_APPLICABLE"]
+          "enum": [
+            "PUBLIC",
+            "PARTIAL",
+            "WITHHELD",
+            "NOT_APPLICABLE"
+          ]
         },
         "generated_at": {
           "type": "string",
           "format": "date-time"
         },
         "tested_gate": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "minLength": 1,
           "maxLength": 200
         },
@@ -211,7 +251,13 @@
       }
     },
     "extensionScalar": {
-      "type": ["string", "number", "integer", "boolean", "null"]
+      "type": [
+        "string",
+        "number",
+        "integer",
+        "boolean",
+        "null"
+      ]
     },
     "extensionValue": {
       "description": "Public-safe extension only. It must not carry private payloads or override core semantics.",

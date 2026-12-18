@@ -3,13 +3,14 @@
   "$id": "urn:hydra:risk-event:hre-2026-09-maintenance-transport-recovery",
   "schema_version": "1.0.0",
   "event_id": "HRE-2026-09-MAINTENANCE-TRANSPORT-RECOVERY",
+  "title": "Maintenance recovery verified",
   "occurred_at": "2026-09-22T07:02:21Z",
   "recorded_at": "2026-09-22T08:02:19Z",
   "scope": "PRIVATE_NATIVE_CONTINUITY",
   "event_type": "FIX_COMPLETED",
   "reason_code": "MAINTENANCE_TRANSPORT_RECOVERY_REQUIRED_INTERVAL_PROOF",
   "action_code": "EVIDENCED_RECOVERY_VERIFIED",
-  "public_summary": "Exact outage, inventory, complete history, terminal-request, risk-anchor, identity, and fresh-acknowledgment evidence supported same-day recovery.",
+  "public_summary": "Recovery was approved the same day after checks covered the exact outage, open positions, complete history, pending requests, risk records, the account, and a fresh response from the platform.",
   "historical_context": "The recovery decision preserved the separate broker-disconnect contract and did not reset accumulated risk accounting or claim continuous observation.",
   "evidence": {
     "tier": "NOT_APPLICABLE",
@@ -21,10 +22,8 @@
     ]
   },
   "public_evidence_refs": [
-    "../../governance/risk-event-ledger-policy.md",
-    "../../governance/failure-modes.md",
-    "../../operations/operator-runbook.md",
-    "../../architecture/control-boundaries.md"
+    "../../docs/how-risk-is-controlled.md",
+    "../../docs/risk-log.md"
   ],
   "current_authorization_disclaimer": "Historical event only; not current authorization.",
   "after_state": {

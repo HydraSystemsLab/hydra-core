@@ -28,7 +28,7 @@ def main(argv: list[str] | None = None) -> int:
         print("PASS: structured risk-event index is current")
         return 0
     write_structured_event_index(ROOT)
-    print("UPDATED: governance/risk-event-ledger.md")
+    print("UPDATED: docs/risk-log.md")
     return 0
 
 

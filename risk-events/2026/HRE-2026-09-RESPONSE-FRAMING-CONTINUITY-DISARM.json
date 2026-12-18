@@ -3,13 +3,14 @@
   "$id": "urn:hydra:risk-event:hre-2026-09-response-framing-continuity-disarm",
   "schema_version": "1.0.0",
   "event_id": "HRE-2026-09-RESPONSE-FRAMING-CONTINUITY-DISARM",
+  "title": "Trading stopped after garbled platform replies",
   "occurred_at": "2026-09-21T14:07:41Z",
   "recorded_at": "2026-09-22T08:02:19Z",
   "scope": "PRIVATE_NATIVE_CONTINUITY",
   "event_type": "DISARM",
   "reason_code": "RESPONSE_FRAMING_BECAME_AMBIGUOUS",
   "action_code": "READINESS_DISARMED",
-  "public_summary": "Response-framing ambiguity created a separate continuity incident and invalidated current readiness.",
+  "public_summary": "Replies from the trading platform could not be read reliably. This was treated as a separate incident and the system stopped treating itself as ready.",
   "historical_context": "This causal episode is distinct from the earlier connection-continuity incident and is dated from its sealed incident record.",
   "evidence": {
     "tier": "NOT_APPLICABLE",
@@ -21,10 +22,8 @@
     ]
   },
   "public_evidence_refs": [
-    "../../governance/risk-event-ledger-policy.md",
-    "../../governance/failure-modes.md",
-    "../../operations/operator-runbook.md",
-    "../../architecture/control-boundaries.md"
+    "../../docs/how-risk-is-controlled.md",
+    "../../docs/risk-log.md"
   ],
   "current_authorization_disclaimer": "Historical event only; not current authorization.",
   "before_state": {

@@ -3,13 +3,14 @@
   "$id": "urn:hydra:risk-event:hre-2026-09-connection-continuity-disarm",
   "schema_version": "1.0.0",
   "event_id": "HRE-2026-09-CONNECTION-CONTINUITY-DISARM",
+  "title": "Trading stopped after an unclear connection",
   "occurred_at": "2026-09-21T02:07:41Z",
   "recorded_at": "2026-09-22T08:02:19Z",
   "scope": "PRIVATE_NATIVE_CONTINUITY",
   "event_type": "DISARM",
   "reason_code": "CONNECTION_CONTINUITY_BECAME_AMBIGUOUS",
   "action_code": "READINESS_DISARMED",
-  "public_summary": "Connection continuity ambiguity invalidated current readiness and required evidence-bound recovery.",
+  "public_summary": "The connection to the trading platform became uncertain, so the system stopped treating itself as ready and required a full recovery check.",
   "historical_context": "The sealed incident time is used as occurrence time. Current inventory alone was not sufficient to clear recovery.",
   "evidence": {
     "tier": "NOT_APPLICABLE",
@@ -21,10 +22,8 @@
     ]
   },
   "public_evidence_refs": [
-    "../../governance/risk-event-ledger-policy.md",
-    "../../governance/failure-modes.md",
-    "../../operations/operator-runbook.md",
-    "../../architecture/control-boundaries.md"
+    "../../docs/how-risk-is-controlled.md",
+    "../../docs/risk-log.md"
   ],
   "current_authorization_disclaimer": "Historical event only; not current authorization.",
   "before_state": {
